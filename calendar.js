@@ -50,7 +50,7 @@ const calendarEditor=(()=>{
     const clock=t=>t?new Date('2027-01-01T'+t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):''
     const start=clock(e.startTime),end=clock(e.endTime)
     if(range)return [format(e.date),start].join(' ').trim()+' – '+[format(e.endDate),end].join(' ').trim()
-    return start?start+(end?' – '+end:''):'All day'
+    return start?start+(end?' – '+end:''):e.timeTBD?'Time TBD':'All day'
   }
   function openDay(date){
     const {label,items}=dates.get(date)

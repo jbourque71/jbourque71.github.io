@@ -11,7 +11,525 @@ window.siteContent = {
     }
   ],
   "journal": [],
-  "events": [],
+  "events": [
+    {
+      "id": "us-federal-2027-01-01",
+      "title": "New Year’s Day",
+      "date": "2027-01-01",
+      "category": "Holiday",
+      "body": ""
+    },
+    {
+      "id": "plan-2027-01-12",
+      "date": "2027-01-12",
+      "title": "Laser Eye Surgery Pre-op",
+      "category": "Personal",
+      "body": "",
+      "startTime": "15:00"
+    },
+    {
+      "id": "off-work-2027-01-15",
+      "title": "Off-work",
+      "date": "2027-01-15",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "pay-day-2027-01-15",
+      "title": "Pay day",
+      "date": "2027-01-15",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "plan-2027-01-15",
+      "date": "2027-01-15",
+      "title": "Laser Eye Surgery",
+      "category": "Personal",
+      "body": "",
+      "timeTBD": true
+    },
+    {
+      "id": "us-federal-2027-01-18",
+      "title": "Martin Luther King Jr. Day",
+      "date": "2027-01-18",
+      "category": "Holiday",
+      "body": ""
+    },
+    {
+      "id": "off-work-2027-01-29",
+      "title": "Off-work",
+      "date": "2027-01-29",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "pay-day-2027-01-29",
+      "title": "Pay day",
+      "date": "2027-01-29",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "off-work-2027-02-12",
+      "title": "Off-work",
+      "date": "2027-02-12",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "pay-day-2027-02-12",
+      "title": "Pay day",
+      "date": "2027-02-12",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "us-federal-2027-02-15",
+      "title": "Washington’s Birthday",
+      "date": "2027-02-15",
+      "category": "Holiday",
+      "body": ""
+    },
+    {
+      "id": "off-work-2027-02-26",
+      "title": "Off-work",
+      "date": "2027-02-26",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "pay-day-2027-02-26",
+      "title": "Pay day",
+      "date": "2027-02-26",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "off-work-2027-03-12",
+      "title": "Off-work",
+      "date": "2027-03-12",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "pay-day-2027-03-12",
+      "title": "Pay day",
+      "date": "2027-03-12",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "off-work-2027-03-26",
+      "title": "Off-work",
+      "date": "2027-03-26",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "pay-day-2027-03-26",
+      "title": "Pay day",
+      "date": "2027-03-26",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "off-work-2027-04-09",
+      "title": "Off-work",
+      "date": "2027-04-09",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "pay-day-2027-04-09",
+      "title": "Pay day",
+      "date": "2027-04-09",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "plan-2027-04-19",
+      "date": "2027-04-19",
+      "title": "Flight to Portugal",
+      "category": "Travel",
+      "body": "",
+      "timeTBD": true
+    },
+    {
+      "id": "plan-2027-04-20",
+      "date": "2027-04-20",
+      "title": "Europe Sabbatical",
+      "category": "Travel",
+      "body": "",
+      "endDate": "2027-06-29"
+    },
+    {
+      "id": "off-work-2027-04-23",
+      "title": "Off-work",
+      "date": "2027-04-23",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "pay-day-2027-04-23",
+      "title": "Pay day",
+      "date": "2027-04-23",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "off-work-2027-05-07",
+      "title": "Off-work",
+      "date": "2027-05-07",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "pay-day-2027-05-07",
+      "title": "Pay day",
+      "date": "2027-05-07",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "off-work-2027-05-21",
+      "title": "Off-work",
+      "date": "2027-05-21",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "pay-day-2027-05-21",
+      "title": "Pay day",
+      "date": "2027-05-21",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "us-federal-2027-05-31",
+      "title": "Memorial Day",
+      "date": "2027-05-31",
+      "category": "Holiday",
+      "body": ""
+    },
+    {
+      "id": "off-work-2027-06-04",
+      "title": "Off-work",
+      "date": "2027-06-04",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "pay-day-2027-06-04",
+      "title": "Pay day",
+      "date": "2027-06-04",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "us-federal-2027-06-18",
+      "title": "Juneteenth (observed)",
+      "date": "2027-06-18",
+      "category": "Holiday",
+      "body": ""
+    },
+    {
+      "id": "off-work-2027-06-18",
+      "title": "Off-work",
+      "date": "2027-06-18",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "pay-day-2027-06-18",
+      "title": "Pay day",
+      "date": "2027-06-18",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "us-federal-2027-06-19",
+      "title": "Juneteenth",
+      "date": "2027-06-19",
+      "category": "Holiday",
+      "body": ""
+    },
+    {
+      "id": "plan-2027-06-30",
+      "date": "2027-06-30",
+      "title": "Flight from Venice to LA",
+      "category": "Travel",
+      "body": "",
+      "timeTBD": true
+    },
+    {
+      "id": "off-work-2027-07-02",
+      "title": "Off-work",
+      "date": "2027-07-02",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "pay-day-2027-07-02",
+      "title": "Pay day",
+      "date": "2027-07-02",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "us-federal-2027-07-04",
+      "title": "Independence Day",
+      "date": "2027-07-04",
+      "category": "Holiday",
+      "body": ""
+    },
+    {
+      "id": "us-federal-2027-07-05",
+      "title": "Independence Day (observed)",
+      "date": "2027-07-05",
+      "category": "Holiday",
+      "body": ""
+    },
+    {
+      "id": "off-work-2027-07-16",
+      "title": "Off-work",
+      "date": "2027-07-16",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "pay-day-2027-07-16",
+      "title": "Pay day",
+      "date": "2027-07-16",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "off-work-2027-07-30",
+      "title": "Off-work",
+      "date": "2027-07-30",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "pay-day-2027-07-30",
+      "title": "Pay day",
+      "date": "2027-07-30",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "off-work-2027-08-13",
+      "title": "Off-work",
+      "date": "2027-08-13",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "pay-day-2027-08-13",
+      "title": "Pay day",
+      "date": "2027-08-13",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "off-work-2027-08-27",
+      "title": "Off-work",
+      "date": "2027-08-27",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "pay-day-2027-08-27",
+      "title": "Pay day",
+      "date": "2027-08-27",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "us-federal-2027-09-06",
+      "title": "Labor Day",
+      "date": "2027-09-06",
+      "category": "Holiday",
+      "body": ""
+    },
+    {
+      "id": "off-work-2027-09-10",
+      "title": "Off-work",
+      "date": "2027-09-10",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "pay-day-2027-09-10",
+      "title": "Pay day",
+      "date": "2027-09-10",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "off-work-2027-09-24",
+      "title": "Off-work",
+      "date": "2027-09-24",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "pay-day-2027-09-24",
+      "title": "Pay day",
+      "date": "2027-09-24",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "off-work-2027-10-08",
+      "title": "Off-work",
+      "date": "2027-10-08",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "pay-day-2027-10-08",
+      "title": "Pay day",
+      "date": "2027-10-08",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "us-federal-2027-10-11",
+      "title": "Columbus Day",
+      "date": "2027-10-11",
+      "category": "Holiday",
+      "body": ""
+    },
+    {
+      "id": "off-work-2027-10-22",
+      "title": "Off-work",
+      "date": "2027-10-22",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "pay-day-2027-10-22",
+      "title": "Pay day",
+      "date": "2027-10-22",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "off-work-2027-11-05",
+      "title": "Off-work",
+      "date": "2027-11-05",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "pay-day-2027-11-05",
+      "title": "Pay day",
+      "date": "2027-11-05",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "us-federal-2027-11-11",
+      "title": "Veterans Day",
+      "date": "2027-11-11",
+      "category": "Holiday",
+      "body": ""
+    },
+    {
+      "id": "off-work-2027-11-19",
+      "title": "Off-work",
+      "date": "2027-11-19",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "pay-day-2027-11-19",
+      "title": "Pay day",
+      "date": "2027-11-19",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "us-federal-2027-11-25",
+      "title": "Thanksgiving Day",
+      "date": "2027-11-25",
+      "category": "Holiday",
+      "body": ""
+    },
+    {
+      "id": "off-work-2027-12-03",
+      "title": "Off-work",
+      "date": "2027-12-03",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "pay-day-2027-12-03",
+      "title": "Pay day",
+      "date": "2027-12-03",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "off-work-2027-12-17",
+      "title": "Off-work",
+      "date": "2027-12-17",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "pay-day-2027-12-17",
+      "title": "Pay day",
+      "date": "2027-12-17",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "us-federal-2027-12-24",
+      "title": "Christmas Day (observed)",
+      "date": "2027-12-24",
+      "category": "Holiday",
+      "body": ""
+    },
+    {
+      "id": "us-federal-2027-12-25",
+      "title": "Christmas Day",
+      "date": "2027-12-25",
+      "category": "Holiday",
+      "body": ""
+    },
+    {
+      "id": "holiday-shutdown-2027",
+      "title": "Holiday shutdown",
+      "date": "2027-12-25",
+      "endDate": "2028-01-01",
+      "category": "Holiday",
+      "body": ""
+    },
+    {
+      "id": "us-federal-2027-12-31",
+      "title": "New Year’s Day 2028 (observed)",
+      "date": "2027-12-31",
+      "category": "Holiday",
+      "body": ""
+    },
+    {
+      "id": "off-work-2027-12-31",
+      "title": "Off-work",
+      "date": "2027-12-31",
+      "category": "Other",
+      "body": ""
+    },
+    {
+      "id": "pay-day-2027-12-31",
+      "title": "Pay day",
+      "date": "2027-12-31",
+      "category": "Other",
+      "body": ""
+    }
+  ],
   "contact": "",
   "resume": "",
   "photos": [

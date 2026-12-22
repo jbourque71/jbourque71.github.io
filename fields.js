@@ -61,7 +61,6 @@ function editingFields({data,el,button,apply,send,changed}){
       if(event){
         d.min='2027-01-01';d.max='2027-12-31'
         const end=field('Through (optional)','endDate','date')
-        end.max=d.max
         const startTime=field('Start time (blank for all day)','startTime','time')
         const endTime=field('End time (optional)','endTime','time')
         function validate(){
