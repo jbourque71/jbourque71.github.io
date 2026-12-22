@@ -97,13 +97,17 @@ header{padding-block:clamp(12px,2.4vh,24px)}
 #resume img{grid-column:1/-1;margin-top:18px;outline:1px solid #8885}
 
 #engineering article:is(#personal,#professional):not([hidden]){
-  max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start
+  max-width:none;display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:start
 }
 .project{border:1px solid #8885;border-radius:14px;overflow:hidden}
 .project summary{list-style:none;font-size:1rem;font-weight:400;padding-bottom:18px}
 .project summary::-webkit-details-marker{display:none}
 .project summary:focus-visible{outline:2px solid #ce612b;outline-offset:-3px}
-.project-photo{display:block;aspect-ratio:1.5;background:#fff;border-bottom:1px solid #8882}
+#engineering .project summary{display:grid;grid-template-columns:clamp(84px,24vw,184px) minmax(0,1fr);column-gap:clamp(12px,3vw,24px);padding:clamp(12px,2vw,18px);align-items:center}
+.project-photo{width:100%;padding:0;cursor:zoom-in;grid-row:1/4;aspect-ratio:4/3;background:white;border:1px solid #8884;border-radius:8px;overflow:hidden}
+#engineering .project summary span{margin:0;overflow-wrap:anywhere}
+#engineering .project .project-description{margin-top:5px}
+#engineering .project .project-toggle{margin-top:10px}
 #engineering .project-photo:not(.website) + .project-title::before{content:"Sample project";display:block;font-size:12px;font-weight:500;letter-spacing:0;opacity:.7}
 .project-title,.project-description,.project-toggle{display:block;margin:0 20px}
 .project-title{font-size:21px;font-weight:650;letter-spacing:-.025em;margin-top:16px}
@@ -115,7 +119,7 @@ header{padding-block:clamp(12px,2.4vh,24px)}
 .project-body{border-top:1px solid #8884;padding:12px 20px 20px}
 .night .project-toggle{color:#ff995e}
 @media(prefers-reduced-motion:no-preference){.project[open] .project-body{animation:enter .22s ease-out}}
-@media(max-width:680px){#engineering article:is(#personal,#professional):not([hidden]){grid-template-columns:1fr}}
+@media(max-width:600px){.project-photo{aspect-ratio:1;align-self:start} #engineering .project-title{font-size:18px} #engineering .project-description{font-size:14px}}
 
 .trips{display:grid;gap:10px}
 .trips summary{display:grid;grid-template-columns:clamp(60px,18vw,96px) 1fr auto;align-items:center;gap:12px;padding:12px}
@@ -199,7 +203,18 @@ html:has(#viewer[open]){overflow:hidden}
 .caption div{color:#ccc;margin:3px 16px}
 .caption a{color:#ff995e}
 
-.project-photo img{height:100%;object-fit:cover}
+.project-shots{display:grid;grid-template-columns:minmax(0,1fr)}
+.project-photo .project-shots{height:100%}
+.project-shots img{grid-area:1/1}
+.project-shots img+img{opacity:0;pointer-events:none}
+.night .project-shots img+img{opacity:1}
+.night .project-photo:has(.project-shots){background:#181b20}
+@media(prefers-reduced-motion:no-preference){
+  .project-shots img+img{transition:opacity .52s ease-in-out}
+  .project-photo:has(.project-shots){transition:background-color .52s ease-in-out}
+}
+.project-photo img{height:100%;object-fit:contain}
+#engineering .project-body img{cursor:zoom-in}
 .project-body img{margin:10px 0;max-height:75vh;object-fit:contain}
 .project-body p,#life>p,.events p,.contact-copy{white-space:pre-line;overflow-wrap:anywhere}
 .journal{display:grid;gap:12px}
@@ -207,9 +222,6 @@ html:has(#viewer[open]){overflow:hidden}
 .journal .trip-photo{width:74px;flex:none}
 .journal summary span{margin:0}
 .journal .project-toggle{margin-left:auto}
-.year-grid time.marked{display:inline-block;border-radius:20px;background:#ad4418;color:white;width:26px;cursor:pointer}
-.events details{margin:16px 0}
-.events summary{font-size:17px}
 #resume iframe{grid-column:1/-1;width:100%;height:80vh;border:none;margin-top:18px}
 footer nav .edit-site{display:inline-flex;align-items:center;justify-content:center;background:#c34a0b;color:white;padding:7px 18px;border-radius:7px;font-size:14px;font-weight:600;line-height:1.5;transition:background-color .18s}
 footer nav .edit-site:is(:hover,:focus-visible){background:#a53b06;color:white}
@@ -222,4 +234,75 @@ footer nav .edit-site:focus-visible{outline:2px solid #ed843e;outline-offset:3px
 @media(max-width:350px){
   body:has(#desk:not([hidden])) header .name{font-size:15px}
   body:has(#desk:not([hidden])) header nav{gap:4px;letter-spacing:-.02em}
+}
+
+/* Calendar */
+.cal-tools,.cal-key{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.cal-tools{scroll-margin:20px}
+#timeline :is(button,select){font:inherit;color:inherit;background:transparent;cursor:pointer;border:0}
+#timeline .cal-tools>*{font-size:14px;font-weight:550;border:1px solid #8886;border-radius:9px;height:39px;padding:0 13px}
+#timeline .cal-tools select{min-width:128px}
+.night .cal-tools select{color-scheme:dark}
+#timeline .cal-tools button:not(.cal-new){font-size:22px}
+#timeline .cal-tools button:disabled{opacity:.3;cursor:default}
+#timeline .cal-new{margin-left:auto;background:#ae4619;color:white}
+.cal-key{margin:14px 0 20px;gap:4px 9px}
+#timeline .cal-key button{display:flex;align-items:center;gap:6px;border-radius:20px;padding:6px 8px;font-size:13px}
+.cal-key button::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--event)}
+#timeline .cal-key button[aria-pressed=true]{background:color-mix(in srgb,var(--event) 16%,transparent);box-shadow:inset 0 0 0 1px var(--event)}
+.year-grid table[hidden]{display:none}
+.year-grid caption button{padding:0}
+.year-grid td{padding:0;vertical-align:top}
+#timeline td button{width:100%;display:flex;min-height:44px;flex-direction:column;align-items:center;padding:3px 0;gap:1px;border-radius:8px}
+#timeline button:not(:disabled,.cal-new):hover{background-color:#8882}
+.year-grid time{line-height:23px}
+.year-grid [aria-current=date] time{border-radius:50%;background:#b44717;color:white;width:23px}
+.bubbles{display:flex;gap:2px;align-items:center;justify-content:center;max-width:100%;min-height:12px}
+.cal-bubble{display:block;width:6px;height:6px;background:var(--event);border-radius:50%;flex-shrink:0}
+.cal-more{font-size:10px;line-height:12px}
+.year-grid.one-month{grid-template-columns:minmax(0,1fr)}
+.one-month .bubbles{display:grid;width:100%;grid-template-columns:minmax(0,1fr)}
+#timeline .one-month td button{min-height:88px;padding:5px 2px}
+.one-month .cal-bubble{width:auto;height:auto;border-radius:5px;padding:2px 4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left;font-size:12px;line-height:1.45;font-weight:550;background:color-mix(in srgb,var(--event) 16%,transparent);border-left:3px solid var(--event)}
+.day-panel{background:white;color:inherit;border:none;padding:24px;width:min(410px,76vw);border-radius:18px;max-height:75svh;overflow-wrap:anywhere}
+.night .day-panel{background:#22262c}
+.day-panel::backdrop{background:#10121677;backdrop-filter:blur(4px)}
+.day-panel h2{margin:0 34px 16px 0;line-height:1.3;font-size:22px;letter-spacing:-.03em}
+.day-event{border-left:4px solid var(--event);border-radius:8px;padding:12px 16px;margin:10px 0;background:color-mix(in srgb,var(--event) 10%,transparent)}
+.day-event small{color:inherit}
+.day-event :is(h3,p){margin:4px 0;white-space:pre-line}
+#timeline .day-panel button{font-size:14px;font-weight:600;color:#ae4619;padding:8px 0}
+.night #timeline .day-panel button{color:#ff995e}
+#timeline .day-panel .cal-close{float:right;padding:0 8px;font-size:22px;color:inherit}
+@media(max-width:600px){
+  .one-month table{padding-inline:3px}
+  .one-month .cal-bubble{font-size:11px;padding-inline:2px}
+  .cal-key{gap:2px}
+  #timeline .cal-tools>*{padding-inline:9px}
+  #timeline .cal-tools select{min-width:108px}
+}
+
+#engineering #education:not([hidden]){display:grid;gap:14px;max-width:none}
+.degree-photos{display:grid;grid-template-columns:minmax(0,1fr);gap:36px}
+.degree-photos figure{margin:0}
+.degree-open{position:relative;width:100%;display:grid;place-items:center;aspect-ratio:1.45;background:white;border:5px solid #ebeae7;padding:0;cursor:zoom-in;overflow:hidden}
+.night .degree-open{border-color:#303338}
+
+.degree-open img{position:absolute;width:100%;height:100%;object-fit:contain}
+.degree-open span{z-index:1;background:#ac4318;color:white;border-radius:8px;padding:10px 14px;cursor:pointer}
+.degree-photos .project-title{margin:12px 0 0;font-size:17px;line-height:1.35}
+.degree-photos .project-description{margin:4px 0 0;font-size:14px;opacity:.75}
+@media(max-width:650px){.degree-photos{grid-template-columns:1fr;gap:24px}}
+.diploma-view{border:0;background:#16181b;padding:0;width:100%;height:100%;max-width:none;max-height:none}
+html:has(.diploma-view[open]){overflow:hidden}
+.diploma-stage{height:100%;overflow:auto;overscroll-behavior:contain}
+.diploma-stage img{width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+.diploma-stage.zoomed img{width:220%;height:auto;min-height:100%;cursor:zoom-out}
+.diploma-view button.zoom-toggle{right:110px}
+.diploma-view::backdrop{background:transparent}
+.diploma-view button{z-index:1;position:absolute;right:12px;top:12px;color:white;background:#222;border:none;border-radius:18px;padding:10px 16px;cursor:pointer}
+@media(max-width:520px){
+ .eng-tabs{gap:0;justify-content:space-between}
+ .eng-tabs button{font-size:clamp(12px,3.4vw,15px)}
+
 }

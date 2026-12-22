@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Personal Website</title>
-<link rel="stylesheet" href="style.css?v=desk3">
+<link rel="stylesheet" href="style.css?v=deskshot3">
 <script>
 if ((!location.hash || location.hash === "#desk") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   document.documentElement.classList.add("intro-pending");
@@ -44,6 +44,7 @@ if ((!location.hash || location.hash === "#desk") && !matchMedia("(prefers-reduc
 <h1>Engineering</h1>
 <div class="eng-tabs" role="tablist" aria-label="Engineering">
   <button role="tab" id="tab-resume" aria-controls="resume" aria-selected="true">Resume</button>
+  <button role="tab" id="tab-education" aria-controls="education" aria-selected="false" tabindex="-1">Education</button>
   <button role="tab" id="tab-professional" aria-controls="professional" aria-selected="false" tabindex="-1">Professional</button>
   <button role="tab" id="tab-personal" aria-controls="personal" aria-selected="false" tabindex="-1">Personal</button>
 </div>
@@ -53,6 +54,7 @@ if ((!location.hash || location.hash === "#desk") && !matchMedia("(prefers-reduc
   <a class="download" href="resume.pdf" download="Jeremy-Bourque-Resume-Placeholder.pdf">↓ Download PDF</a>
   <img src="resume-preview.png" alt="Jeremy Bourque resume placeholder. Experience, education, skills and projects coming soon.">
 </article>
+<article role="tabpanel" id="education" aria-labelledby="tab-education" tabindex="0" hidden></article>
 <article role="tabpanel" id="professional" aria-labelledby="tab-professional" tabindex="0" hidden></article>
 <article role="tabpanel" id="personal" aria-labelledby="tab-personal" tabindex="0" hidden></article>
 
@@ -99,35 +101,6 @@ if ((!location.hash || location.hash === "#desk") && !matchMedia("(prefers-reduc
 <script>
 document.querySelector('.contact-form').addEventListener('submit',event=>event.preventDefault());
 
-const yearGrid=document.querySelector('.year-grid');
-const calendarYear=2027;
-for(let month=0;month<12;month++){
-  const first=new Date(calendarYear,month,1);
-  const count=new Date(calendarYear,month+1,0).getDate();
-  const table=document.createElement('table');
-  table.createCaption().textContent=first.toLocaleString('en',{month:'long'});
-  const header=table.createTHead().insertRow();
-  for(const day of ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']){
-    const th=document.createElement('th');
-    th.scope='col';
-    th.abbr=day;
-    th.textContent=day.slice(0,2);
-    header.append(th)
-  }
-  const body=table.createTBody();
-  for(let start=1-first.getDay();start<=count;start+=7){
-    const row=body.insertRow();
-    for(let date=start;date<start+7;date++){
-      const cell=row.insertCell();
-      if(date<1||date>count)continue;
-      const time=document.createElement('time');
-      time.dateTime=[calendarYear,String(month+1).padStart(2,'0'),String(date).padStart(2,'0')].join('-');
-      time.textContent=date;
-      cell.append(time)
-    }
-  }
-  yearGrid.append(table)
-}
 </script>
 <script>
 const engineeringTabs=[...document.querySelectorAll('.eng-tabs button')];
@@ -162,18 +135,19 @@ function showPage(id = location.hash.slice(1)) {
 window.addEventListener("hashchange", () => {showPage(); window.scrollTo(0,0)});
 showPage();
 </script>
-<script src="content.js"></script>
+<script src="content.js?v=deskshot3"></script>
 <script>
 if(parent!==window && location.search==='?editing'){
   try{if(parent.websiteSession)window.siteContent=parent.websiteSession.read()}catch{}
 }
 </script>
-<script src="publish.js"></script>
+<script src="publish.js?v=deskshot3"></script>
+<script src="calendar.js"></script>
 <script src="three.min.js"></script>
 <script src="studio.js?v=paper2"></script>
-<script src="motion.js"></script>
+<script src="motion.js?v=deskshot3"></script>
 <script src="gallery.js"></script>
-<script src="fields.js"></script>
+<script src="fields.js?v=deskshot3"></script>
 <script>
 if(window.localEditor){
   document.querySelector('.edit-site').remove()

@@ -26,7 +26,7 @@
   const head=()=>api(repo+'/commits/main')
   function paths(data){
     const files=new Set()
-    for(const name of [data.resume,...['photos','trips','personal','professional','journal'].flatMap(k=>data[k].flatMap(x=>[x.image,x.thumb]))]){
+    for(const name of [data.resume,...['photos','trips','personal','professional','journal','education'].flatMap(k=>data[k].flatMap(x=>[x.image,x.thumb,x.darkImage]))]){
       if(!name)continue
       if(!/^uploads\/[a-f0-9-]{36}\.(jpg|pdf)$/.test(name))throw Error('Unexpected media path.')
       files.add(name)
@@ -39,7 +39,7 @@
   }
   function read(){
     const view=structuredClone(draft)
-    for(const key of ['photos','trips','personal','professional','journal'])for(const item of view[key]){
+    for(const key of ['photos','trips','personal','professional','journal','education'])for(const item of view[key]){
       for(const field of ['image','thumb'])if(media.has(item[field]))item[field]=media.get(item[field]).url
     }
     if(media.has(view.resume))view.resume=media.get(view.resume).url
@@ -103,6 +103,7 @@
       const file=await api(repo+'/contents/content.js?ref='+base.sha)
       const text=new TextDecoder().decode(Uint8Array.from(atob(file.content),c=>c.charCodeAt(0)))
       original=JSON.parse(text.slice(text.indexOf('{'),text.lastIndexOf('}')+1))
+      original.education??=[]
       paths(original)
       draft=structuredClone(original)
       window.websiteSession={read,update,changes,dirty,upload,publish,editing:true,

@@ -16,7 +16,7 @@ function editingFields({data,el,button,apply,send,changed}){
   }
   inline($('.contact-copy'),'contact')
   const modal=el(document.body,'dialog','','cms-modal')
-  const names={photos:'photograph',trips:'travel story',events:'event',journal:'journal entry',personal:'personal project',professional:'professional project',resume:'résumé'}
+  const names={education:'education entry',photos:'photograph',trips:'travel story',events:'event',journal:'journal entry',personal:'personal project',professional:'professional project',resume:'résumé'}
   async function upload(file){
     if(file.size>=40*1024*1024)throw Error('Choose a file smaller than 40 MB.')
     if(file.type==='application/pdf')return send('upload',file)
@@ -38,7 +38,7 @@ function editingFields({data,el,button,apply,send,changed}){
     }finally{bitmap.close()}
   }
   function edit(key,index=-1,date=''){
-    const pdf=key==='resume',photo=key==='photos',event=key==='events'
+    const degree=key==='education',pdf=key==='resume',photo=key==='photos',event=key==='events'
     const list=data[key],old=!pdf&&list[index],item=old?{...old}:{id:crypto.randomUUID()}
     modal.replaceChildren()
     const form=el(modal,'form')
@@ -54,13 +54,33 @@ function editingFields({data,el,button,apply,send,changed}){
       if(type!=='file')input.value=item[name]??(choices?choices[0][0]:'')
       return input
     }
-    if(!pdf)field(photo?'Photo title':'Title','title','text',true)
+    if(!pdf)field(degree?'Degree or credential':photo?'Photo title':'Title','title','text',true)
     if(event||key==='journal'){
       const d=field('Date','date','date',true)
-      if(date)d.value=date
-      if(event){d.min='2027-01-01';d.max='2027-12-31'}
+      if(date&&!old)d.value=date
+      if(event){
+        d.min='2027-01-01';d.max='2027-12-31'
+        const end=field('Through (optional)','endDate','date')
+        end.max=d.max
+        const startTime=field('Start time (blank for all day)','startTime','time')
+        const endTime=field('End time (optional)','endTime','time')
+        function validate(){
+          end.min=d.value||d.min
+          const sameDay=!end.value||end.value===d.value
+          endTime.setCustomValidity(!endTime.value?'':!startTime.value?'Choose a start time first.':sameDay&&endTime.value<=startTime.value?'Choose a later end time.':'')
+        }
+        for(const control of [d,end,startTime,endTime])control.oninput=validate
+        validate()
+        const group=field('Calendar','category','text',true,calendarGroups.map(([name])=>[name,name]))
+        function swatch(){group.style.borderLeft='8px solid '+calendarGroups[group.selectedIndex][1]}
+        swatch();group.onchange=swatch
+        field('Location (optional)','location')
+      }
     }
-    if(photo){
+    if(degree){
+      field('School or institution','school','text',true)
+      el(form,'small','Published credentials are public. Redact student IDs, signatures and verification codes before uploading.')
+    }else if(photo){
       field('Category','category','text',true,['Landscape','Street','Travel','Portrait'].map(s=>[s,s]))
       field('Caption or camera settings','caption')
       field('Related trip','trip','text',false,[['','None'],...data.trips.map(t=>[t.id,t.title])])
@@ -71,10 +91,10 @@ function editingFields({data,el,button,apply,send,changed}){
     }
     let file
     if(!event){
-      file=field(pdf?'PDF file':'Drop a photo here or choose a file','media','file',pdf||photo&&!old)
+      file=field(degree?'Credential photo':pdf?'PDF file':'Drop a photo here or choose a file','media','file',pdf||photo&&!old)
       file.accept=pdf?'application/pdf':'image/jpeg,image/png,image/webp'
-      if(item.image&&!photo)button(form,'Remove picture',e=>{
-        delete item.image;delete item.thumb;e.target.textContent='Picture removed'
+      if(item.image&&!photo)button(form,degree?'Remove diploma':'Remove picture',e=>{
+        delete item.darkImage;delete item.image;delete item.thumb;delete item.diplomaPDF;e.target.textContent=degree?'Diploma removed':'Picture removed'
       })
     }
     const message=el(form,'small',window.localEditor?'Apply to preview, then save changes on this Mac.':'Apply to your draft. Publish before leaving this tab.')
@@ -103,7 +123,7 @@ function editingFields({data,el,button,apply,send,changed}){
           if(pdf!==(selected.type==='application/pdf'))throw Error('Choose the correct file type.')
           const result=await upload(selected)
           if(pdf)data.resume=result
-          else Object.assign(item,result)
+          else {delete item.darkImage;Object.assign(item,result)}
         }
         if(!pdf){
           item.sample=false
@@ -133,15 +153,12 @@ function editingFields({data,el,button,apply,send,changed}){
     e.stopPropagation()
     edit('photos',Number(b.dataset.photo))
   },true)
-  const addEvent=button($('#timeline'),'+ Add event',()=>edit('events'))
-  $('.year-grid').before(addEvent)
-  document.querySelectorAll('.year-grid time').forEach(day=>{
-    day.tabIndex=0;day.role='button'
-    day.onclick=()=>edit('events',-1,day.dateTime)
-    day.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();day.click()}}
+  const education=$('#education')
+  education.prepend(button(education,'+ Add education',()=>edit('education')))
+  education.querySelectorAll('.degree-open').forEach((tile,i)=>{
+    tile.disabled=false
+    tile.onclick=()=>edit('education',i)
+    el(tile,'span',data.education[i].image?'Edit photo':'+ Upload photo')
   })
-  const sorted=[...data.events].sort((a,b)=>a.date.localeCompare(b.date))
-  document.querySelectorAll('.events details').forEach((entry,i)=>{
-    button(entry,'Edit or remove',()=>edit('events',data.events.indexOf(sorted[i])))
-  })
+  calendarEditor((index,date)=>edit('events',index,date))
 }

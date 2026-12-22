@@ -1,5 +1,15 @@
 window.siteContent = {
   "bio": "Insert text here",
+  "education": [
+    {
+      "title": "B.S. in Mechanical Engineering",
+      "school": "Purdue University"
+    },
+    {
+      "title": "Certificate in Entrepreneurship and Innovation",
+      "school": "Purdue University"
+    }
+  ],
   "journal": [],
   "events": [],
   "contact": "",
@@ -67,6 +77,8 @@ window.siteContent = {
   "personal": [
     {
       "id": "personal0",
+      "darkImage": "uploads/9cb1547c-4bad-46d8-900d-a4a59f4233de.jpg",
+      "image": "uploads/d2e31fba-456d-49cf-ae4b-18ac71294fa2.jpg",
       "title": "Personal website",
       "summary": "My first in-depth use of artificial intelligence to create and deploy code using ChatGPT 6.3-Astra.",
       "body": "",
