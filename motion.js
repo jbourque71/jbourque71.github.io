@@ -24,17 +24,19 @@ window.addEventListener('hashchange',stop);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')stop()});
 document.addEventListener('click',e=>{
   const link=e.target.closest('a');
+  if(link?.classList.contains('edit-site'))return;
   if(!link||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
   stop();
   highlight();
   const source=document.querySelector('main section:not([hidden])').id;
   const destination=link.hash.slice(1);
   const returning=destination==='desk';
-  if(!pose||reduceMotion.matches||!link.matches('nav a, .scene a, .back, .name, .history a'))return;
+  if(!pose||reduceMotion.matches||!link.matches('nav a, .scene a, .back, .name'))return;
   e.preventDefault();
   if(source===destination&&!returning)return;
 
   const switching=source!=='desk'&&!returning;
+  const durationScale=switching && link.closest("header nav") ? 1.15 : 1;
   const outTime={contact:1200,timeline:1250,engineering:1650,photography:1300,travel:1100,life:1300};
   const inTime={contact:1820,timeline:1980,engineering:2450,photography:1950,travel:1750,life:2150};
   const steps=[];
@@ -53,7 +55,7 @@ document.addEventListener('click',e=>{
   active=steps.shift();
   function tick(now){
     const {id,reverse,ms}=active;
-    const t=Math.max(0,Math.min(1,(now-start)/ms));
+    const t=Math.max(0,Math.min(1,(now-start)/(ms*durationScale)));
     const route=switching?{from:source,to:destination,progress:(reverse?t-1:t)*ms/950}:null;
     pose(id,reverse?1-t:t,reverse,route);
     if(t===1&&steps.length){
@@ -82,7 +84,7 @@ document.addEventListener('click',e=>{
 
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
 function highlight(link){
-  const hash=active||scene.closest('section').hidden?'':link?.hash||(link?'#lamp':'');
+  const hash=link?.classList.contains('edit-site')||active||scene.closest('section').hidden?'':link?.hash||(link?'#lamp':'');
   for(const item of document.querySelectorAll('nav a,nav button')){
     item.classList.toggle('highlight',(item.hash||'#lamp')===hash)
   }

@@ -1,0 +1,35 @@
+body{padding-bottom:72px;box-sizing:border-box}
+.cms-bar,.cms-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cms-bar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;z-index:100;background:#242527;color:white;border-radius:16px;padding:9px 14px;box-shadow:0 4px 24px #0002;font-size:14px}
+.cms-bar span{margin:0 8px}
+button.cms{font:600 14px system-ui;padding:10px 14px;background:#ec80331a;color:#ae4011;border:1px solid #da622744;border-radius:10px;cursor:pointer;justify-self:start;align-self:center}
+.cms-bar .cms,.night .cms{color:#ffad79}
+button.cms.accent{background:#b74410;color:white}
+button.cms:hover{filter:brightness(1.15)}
+.cms-modal{color:inherit;background:white;border:0;border-radius:20px;padding:24px;width:min(460px,80vw);max-height:80svh}
+.cms-modal::backdrop{background:#12161b77;backdrop-filter:blur(4px)}
+.night .cms-modal{background:#212429;color:white;color-scheme:dark}
+.cms-modal form,.cms-modal label{display:grid;gap:14px}
+.cms-modal label{gap:5px;font-weight:550;font-size:14px}
+.cms-row{justify-content:space-between}
+.cms-modal h2{margin:0;font-size:22px;letter-spacing:-.04em}
+.cms-modal :is(input,textarea,select){width:100%;box-sizing:border-box;color:inherit;background:transparent;border:1px solid #8888;border-radius:9px;padding:10px;font:400 16px system-ui}
+.cms-modal textarea{min-height:120px}
+.cms-modal input[type=file]{padding:20px 10px;border-style:dashed}
+.cms-modal small{color:inherit;opacity:.8}
+.writable{outline:1px dashed #bf551e;padding:10px;border-radius:8px;min-height:28px}
+.writable:empty::before{content:'Type your public contact details here';opacity:.6}
+.year-grid time[role=button]{cursor:pointer}
+.year-grid time[role=button]:hover{color:#d96027;text-decoration:underline}
+#resume .cms,.trips .cms,#engineering .cms{grid-column:1/-1}
+#photography>.cms,#timeline>.cms{margin-bottom:14px}
+.cms:disabled{opacity:.5;cursor:default}
+.cms-files{font:13px/1.75 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:38vh;overflow:auto;background:#8881;padding:12px;border-radius:8px}
+@media(max-width:620px){
+  body{padding-bottom:145px}
+  .cms-bar{width:90%;gap:6px;justify-content:center;bottom:max(8px,env(safe-area-inset-bottom))}
+  .cms-bar span{width:100%;text-align:center}
+  .cms-bar button.cms{font-size:13px;padding:9px}
+  .cms-modal{width:84vw;padding:16px}
+  .cms-modal label,.cms-modal form{min-width:0;grid-template-columns:minmax(0,1fr)}
+}

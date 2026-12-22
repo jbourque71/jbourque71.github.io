@@ -16,7 +16,7 @@ if ((!location.hash || location.hash === "#desk") && !matchMedia("(prefers-reduc
 <button type="button" class="lamp" aria-label="Desk lamp" aria-pressed="false"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 21h11M8 21 4 10l7-6 3 3M10 14l8-8 3 8-3 3zM14 18l-1 2m6-1 1 2"/></svg></button>
 <a href="#life">About Me</a>
 <a href="#engineering">Engineering</a>
-<a href="#travel">Travel Blog</a>
+<a href="#travel">Travel</a>
 <a href="#photography">Photography</a>
 </nav>
 </header>
@@ -28,19 +28,25 @@ if ((!location.hash || location.hash === "#desk") && !matchMedia("(prefers-reduc
 <a href="#timeline" aria-label="Calendar"></a>
 <img src="sculptural-desk.png" width="1536" height="1024" alt="A laptop, model plane, journal and Fujifilm X-S20 on a sculptural white desk">
 <a href="#engineering" style="inset:1% 53% 72% 23%" aria-label="Engineering"></a>
-<a href="#travel" style="inset:4% 10% 73% 59%" aria-label="Travel Blog"></a>
+<a href="#travel" style="inset:4% 10% 73% 59%" aria-label="Travel"></a>
 <a href="#life" style="inset:22% 77% 66% 9%" aria-label="About Me"></a>
 <a href="#photography" style="inset:27% 11% 59% 76%" aria-label="Photography"></a>
 </div>
-<p><span>Choose an object to explore</span></p>
+<p><span class="desktop-hint">Choose an object to explore</span><span class="mobile-hint">Tap an object to explore</span></p>
+<nav class="desk-grid" aria-label="Explore">
+<a href="#life"><img src="life-mini.png" alt="" width="64" height="48">About Me</a>
+<a href="#engineering"><img src="engineering-mini.png" alt="" width="64" height="48">Engineering</a>
+<a href="#travel"><img src="travel-mini.png" alt="" width="64" height="48">Travel</a>
+<a href="#photography"><img src="photography-mini.png" alt="" width="64" height="48">Photography</a>
+</nav>
 </section>
 <section id="life">
-<div class="section-row"><a class="back" href="#desk">← Back to desk</a><small>01 &nbsp; / &nbsp; About Me</small></div>
+<div class="section-row"><a class="back" href="#desk">← Back to desk<img src="desk-mini.png" width="78" height="52" alt=""></a><small>01 &nbsp; / &nbsp; About Me</small></div>
 <h1>Hi, I’m Jeremy.</h1>
 <p>This is where I share what I’m building, the places I’ve been, and the moments I’ve caught on camera.</p>
 </section>
 <section id="engineering">
-<div class="section-row"><a class="back" href="#desk">← Back to desk</a><small>02 &nbsp; / &nbsp; Engineering</small></div>
+<div class="section-row"><a class="back" href="#desk">← Back to desk<img src="desk-mini.png" width="78" height="52" alt=""></a><small>02 &nbsp; / &nbsp; Engineering</small></div>
 <h1>Engineering</h1>
 <div class="eng-tabs" role="tablist" aria-label="Engineering">
   <button role="tab" id="tab-resume" aria-controls="resume" aria-selected="true">Resume</button>
@@ -53,137 +59,80 @@ if ((!location.hash || location.hash === "#desk") && !matchMedia("(prefers-reduc
   <a class="download" href="resume.pdf" download="Jeremy-Bourque-Resume-Placeholder.pdf">↓ Download PDF</a>
   <img src="resume-preview.png" alt="Jeremy Bourque resume placeholder. Experience, education, skills and projects coming soon.">
 </article>
-<article role="tabpanel" id="professional" aria-labelledby="tab-professional" tabindex="0" hidden>
-  <details class="project">
-    <summary>
-      <span class="project-photo fixture" aria-hidden="true"></span>
-      <span class="project-title">Assembly fixture</span>
-      <span class="project-description">A clamping fixture that holds a machined housing in place during assembly.</span>
-      <span class="project-toggle">Details</span>
-    </summary>
-    <div class="project-body"><p>Locating pins guide the housing into position. Two toggle clamps leave the central bore accessible for inspection.</p><small>Fixture design · CAD</small></div>
-  </details>
-  <details class="project">
-    <summary>
-      <span class="project-photo bench" aria-hidden="true"></span>
-      <span class="project-title">Motor test bench</span>
-      <span class="project-description">A compact rig for comparing motor speed and torque under different loads.</span>
-      <span class="project-toggle">Details</span>
-    </summary>
-    <div class="project-body"><p>A torque sensor sits between the motor and the load. Adjustable mounting plates allow the shafts to be aligned when swapping motors.</p><small>Mechanical design · Instrumentation</small></div>
-  </details>
-</article>
-<article role="tabpanel" id="personal" aria-labelledby="tab-personal" tabindex="0" hidden>
-  <details class="project">
-    <summary>
-      <span class="project-photo website" aria-hidden="true"></span>
-      <span class="project-title">Personal website</span>
-      <span class="project-description">An interactive 3D desk that brings my projects, photography and travel stories together.</span>
-      <span class="project-toggle">Details</span>
-    </summary>
-    <div class="project-body"><p>I modeled each object in Three.js and animated it to open a different section. The desk lamp also switches the site between daylight and night mode.</p><small>Three.js · JavaScript · CSS</small></div>
-  </details>
-  <details class="project">
-    <summary>
-      <span class="project-photo clock" aria-hidden="true"></span>
-      <span class="project-title">Maple desk clock</span>
-      <span class="project-description">A quiet analog clock with a recessed face and a solid maple case.</span>
-      <span class="project-toggle">Details</span>
-    </summary>
-    <div class="project-body"><p>The dial is cut directly into the case. A removable back lets the battery slide out without disturbing the hands.</p><small>CAD · Woodworking</small></div>
-  </details>
-  <details class="project">
-    <summary>
-      <span class="project-photo stand" aria-hidden="true"></span>
-      <span class="project-title">Tabletop camera stand</span>
-      <span class="project-description">A low-profile camera support for close-up photography on a workbench.</span>
-      <span class="project-toggle">Details</span>
-    </summary>
-    <div class="project-body"><p>A wide base keeps the camera steady while a pivot lets the lens tilt toward the work surface. Open sides reduce the amount of filament needed.</p><small>Prototyping · 3D printing</small></div>
-  </details>
-</article>
+<article role="tabpanel" id="professional" aria-labelledby="tab-professional" tabindex="0" hidden></article>
+<article role="tabpanel" id="personal" aria-labelledby="tab-personal" tabindex="0" hidden></article>
 
 </section>
 <section id="photography">
-<div class="section-row"><a class="back" href="#desk">← Back to desk</a><small>03 &nbsp; / &nbsp; Photography</small></div>
-<h1>Selected photographs</h1>
-<p>Start with three favorite photos and a short caption for each.</p>
-<!-- Replace the paragraph above with your own photos. Example:
-<figure><img src="coast.jpg" alt="Waves breaking against a rocky shore"><figcaption>Evening on the coast</figcaption></figure>
--->
+<div class="section-row"><a class="back" href="#desk">← Back to desk<img src="desk-mini.png" width="78" height="52" alt=""></a><small>03 &nbsp; / &nbsp; Photography</small></div>
+<h1>Photography</h1>
+<div class="filters" role="group" aria-label="Filter photographs"></div>
+<div class="gallery"></div>
+<dialog id="viewer" aria-label="Photograph viewer">
+  <div class="stage"><img alt=""></div>
+  <div class="tools"><span aria-live="polite"></span><button aria-label="Zoom">＋</button><button aria-label="Close">×</button></div>
+  <button aria-label="Previous photograph">‹</button><button aria-label="Next photograph">›</button>
+  <div class="caption"><strong></strong><div></div><a href="#travel"></a></div>
+</dialog>
 </section>
 <section id="travel">
-<div class="section-row"><a class="back" href="#desk">← Back to desk</a><small>04 &nbsp; / &nbsp; Travel blog</small></div>
-<h1>Notes from the road</h1>
+<div class="section-row"><a class="back" href="#desk">← Back to desk<img src="desk-mini.png" width="78" height="52" alt=""></a><small>04 &nbsp; / &nbsp; Travel</small></div>
+<h1>Travel</h1>
 <div class="trips">
-  <details class="project">
-    <summary>
-      <span class="project-photo" aria-hidden="true"></span>
-      <span class="project-title">Oʻahu, Hawaii</span>
-      <span class="project-description">A ridge trail above the turquoise water of the windward coast.</span>
-      <span class="project-toggle">Travel notes</span>
-    </summary>
-    <div class="project-body"><p>The beach curves around the bay in a narrow strip of sand. From this high up, the lines of breaking waves look almost parallel to the road below.</p></div>
-  </details>
-  <details class="project">
-    <summary>
-      <span class="project-photo" aria-hidden="true"></span>
-      <span class="project-title">Taiwan</span>
-      <span class="project-description">Red lanterns light up Jiufen’s hillside at dusk.</span>
-      <span class="project-toggle">Travel notes</span>
-    </summary>
-    <div class="project-body"><p>As the last light fades over the sea, the tea houses glow one by one. A staircase threads between the balconies and disappears under the tiled roofs.</p></div>
-  </details>
-  <details class="project">
-    <summary>
-      <span class="project-photo" aria-hidden="true"></span>
-      <span class="project-title">Scotland</span>
-      <span class="project-description">A winding road through the mist on the Isle of Skye.</span>
-      <span class="project-toggle">Travel notes</span>
-    </summary>
-    <div class="project-body"><p>Clouds drift across the Quiraing, hiding the tops of the cliffs. Farther down the slope, a patch of sunlight follows the road toward the lochs.</p></div>
-  </details>
-  <details class="project">
-    <summary>
-      <span class="project-photo" aria-hidden="true"></span>
-      <span class="project-title">French Alps</span>
-      <span class="project-description">A summer view across the Chamonix valley toward Mont Blanc.</span>
-      <span class="project-toggle">Travel notes</span>
-    </summary>
-    <div class="project-body"><p>Wildflowers grow beside a timber chalet. Beyond the pines, a glacier cuts a pale blue path between the peaks above the valley.</p></div>
-  </details>
 </div>
 </section>
 <section id="contact">
-<div class="section-row"><a class="back" href="#desk">← Back to desk</a><small>05 &nbsp; / &nbsp; Contact</small></div>
+<div class="section-row"><a class="back" href="#desk">← Back to desk<img src="desk-mini.png" width="78" height="52" alt=""></a><small>05 &nbsp; / &nbsp; Contact</small></div>
 <h1>Get in touch</h1>
-<article class="business"><h2>Jeremy</h2><p>Engineering, photography and travel</p>
-<div id="channels">Contact details coming soon.</div></article>
+<form class="contact-form" aria-describedby="contact-note">
+<label>Name<input type="text" autocomplete="name" required></label>
+<label>Email<input type="email" autocomplete="email" required></label>
+<label>Message<textarea rows="6" required></textarea></label>
+<div><button type="submit" disabled>Send message</button>
+<p id="contact-note">This form is a preview. Messages won’t be sent or saved.</p></div>
+</form>
 </section>
 <section id="timeline">
-<div class="section-row"><a class="back" href="#desk">← Back to desk</a><small>06 &nbsp; / &nbsp; Calendar</small></div>
-<h1>Milestones</h1>
-<div class="history">
-<details open><summary>My first personal website</summary>
-<p>I built an interactive desk to bring my engineering projects, photography and travel stories together. Each object opens a different part of my life.</p>
-<a href="#engineering">Explore my engineering projects →</a></details>
-</div>
+<div class="section-row"><a class="back" href="#desk">← Back to desk<img src="desk-mini.png" width="78" height="52" alt=""></a><small>06 &nbsp; / &nbsp; Calendar</small></div>
+<h1>2027 Calendar</h1>
+<div class="year-grid"></div>
 </section>
 </main>
 <footer>
-<nav aria-label="Footer"><a href="#contact">Contact</a><a href="#timeline">Calendar</a></nav>
+<nav aria-label="Footer"><a href="#contact">Contact</a><a class="edit-site" href="manage.html">Edit</a><a href="#timeline">Calendar</a></nav>
 <small>© 2026 Jeremy Bourque</small>
 </footer>
 <script>
-// Fill in only the contact details you want to publish.
-const contactLinks={Email:'',LinkedIn:'',GitHub:'',Résumé:''};
-const channels=document.getElementById('channels');
-for(const [label,url] of Object.entries(contactLinks)){
-  if(!url)continue;
-  if(!channels.children.length)channels.textContent='';
-  const a=document.createElement('a');
-  a.textContent=label+' ↗';a.href=label==='Email'?'mailto:'+url:url;
-  channels.append(a)
+document.querySelector('.contact-form').addEventListener('submit',event=>event.preventDefault());
+
+const yearGrid=document.querySelector('.year-grid');
+const calendarYear=2027;
+for(let month=0;month<12;month++){
+  const first=new Date(calendarYear,month,1);
+  const count=new Date(calendarYear,month+1,0).getDate();
+  const table=document.createElement('table');
+  table.createCaption().textContent=first.toLocaleString('en',{month:'long'});
+  const header=table.createTHead().insertRow();
+  for(const day of ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']){
+    const th=document.createElement('th');
+    th.scope='col';
+    th.abbr=day;
+    th.textContent=day.slice(0,2);
+    header.append(th)
+  }
+  const body=table.createTBody();
+  for(let start=1-first.getDay();start<=count;start+=7){
+    const row=body.insertRow();
+    for(let date=start;date<start+7;date++){
+      const cell=row.insertCell();
+      if(date<1||date>count)continue;
+      const time=document.createElement('time');
+      time.dateTime=[calendarYear,String(month+1).padStart(2,'0'),String(date).padStart(2,'0')].join('-');
+      time.textContent=date;
+      cell.append(time)
+    }
+  }
+  yearGrid.append(table)
 }
 </script>
 <script>
@@ -219,7 +168,26 @@ function showPage(id = location.hash.slice(1)) {
 window.addEventListener("hashchange", () => {showPage(); window.scrollTo(0,0)});
 showPage();
 </script>
+<script src="content.js"></script>
+<script>
+if(parent!==window && location.search==='?editing'){
+  try{if(parent.websiteSession)window.siteContent=parent.websiteSession.read()}catch{}
+}
+</script>
+<script src="publish.js"></script>
 <script src="three.min.js"></script>
 <script src="studio.js"></script>
 <script src="motion.js"></script>
+<script src="gallery.js"></script>
+<script src="fields.js"></script>
+<script>
+if(window.localEditor){
+  document.querySelector('.edit-site').remove()
+}else if(location.search==='?editing' && parent!==window){
+  document.querySelector('.edit-site').remove()
+  const online=document.createElement('script')
+  online.src='online.js'
+  document.body.append(online)
+}
+</script>
 </html>

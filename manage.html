@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; frame-src 'self'; connect-src https://api.github.com; form-action 'none'; base-uri 'none'">
+<title>Edit website · Jeremy</title>
+<style>
+body{margin:0;font:16px/1.55 system-ui;color:#202121;background:#faf9f7}
+main{max-width:420px;margin:10svh auto;padding:24px}
+h1{letter-spacing:-.055em;margin:30px 0 0}
+a{color:inherit;text-decoration:none}
+input,button{display:block;box-sizing:border-box;width:100%;padding:14px;border-radius:10px;border:1px solid #8887;font:inherit;margin-top:10px}
+button{background:#ac4010;color:white;border:none;cursor:pointer;font-weight:600}
+button:disabled{opacity:.55}
+small{display:block;margin-top:18px;color:#595959}
+iframe{position:fixed;inset:0;border:0;width:100%;height:100%;background:white}
+[role=status]{color:#ae4215}
+@media(prefers-color-scheme:dark){body{background:#181b20;color:#f7f3ed;color-scheme:dark}small{color:#ccc}[role=status]{color:#ff995e}}
+</style>
+<main>
+<a href="./">← Back to desk</a>
+<h1>Edit website</h1>
+<p>Owner access for Jeremy Bourque</p>
+<form autocomplete="off">
+<label>Fine-grained GitHub token<input type="password" required autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+<button disabled>Open editor</button>
+</form>
+<p role="status"></p>
+<small>Use a token for jbourque71.github.io only. This editor sends it directly to GitHub and keeps it in memory until you sign out or reload. Use a trusted device and decline any browser prompt to save it.</small>
+</main>
+<script src="manage.js"></script>
+</html>
