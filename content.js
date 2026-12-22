@@ -1,5 +1,5 @@
 window.siteContent = {
-  "bio": "This is where I share what I’m building, the places I’ve been, and the moments I’ve caught on camera.",
+  "bio": "Insert text here",
   "journal": [],
   "events": [],
   "contact": "",
@@ -57,61 +57,36 @@ window.siteContent = {
   "professional": [
     {
       "id": "professional0",
-      "title": "Assembly fixture",
-      "summary": "A clamping fixture that holds a machined housing in place during assembly.",
-      "body": "Locating pins guide the housing into position. Two toggle clamps leave the central bore accessible for inspection.",
+      "title": "TBD",
+      "summary": "TBD",
+      "body": "",
       "tags": "Fixture design · CAD",
-      "sample": true
-    },
-    {
-      "id": "professional1",
-      "title": "Motor test bench",
-      "summary": "A compact rig for comparing motor speed and torque under different loads.",
-      "body": "A torque sensor sits between the motor and the load. Adjustable mounting plates allow the shafts to be aligned when swapping motors.",
-      "tags": "Mechanical design · Instrumentation",
-      "sample": true
+      "sample": false
     }
   ],
   "personal": [
     {
       "id": "personal0",
       "title": "Personal website",
-      "summary": "An interactive 3D desk that brings my projects, photography and travel stories together.",
-      "body": "I modeled each object in Three.js and animated it to open a different section. The desk lamp also switches the site between daylight and night mode.",
+      "summary": "My first in-depth use of artificial intelligence to create and deploy code using ChatGPT 6.3-Astra.",
+      "body": "",
       "tags": "Three.js · JavaScript · CSS",
       "sample": false
-    },
-    {
-      "id": "personal1",
-      "title": "Maple desk clock",
-      "summary": "A quiet analog clock with a recessed face and a solid maple case.",
-      "body": "The dial is cut directly into the case. A removable back lets the battery slide out without disturbing the hands.",
-      "tags": "CAD · Woodworking",
-      "sample": true
-    },
-    {
-      "id": "personal2",
-      "title": "Tabletop camera stand",
-      "summary": "A low-profile camera support for close-up photography on a workbench.",
-      "body": "A wide base keeps the camera steady while a pivot lets the lens tilt toward the work surface. Open sides reduce the amount of filament needed.",
-      "tags": "Prototyping · 3D printing",
-      "sample": true
     }
   ],
   "trips": [
     {
-      "id": "trips0",
-      "title": "Oʻahu, Hawaii",
-      "summary": "The trail climbs a ridge on the windward coast. Below, the bay turns turquoise.",
-      "body": "The beach curves around the bay in a narrow strip of sand. From this high up, the lines of breaking waves look almost parallel to the road below.",
-      "tags": "",
+      "id": "aa1c7704-ca67-4f2e-a010-330c4d4086da",
+      "title": "Europe Sabbatical",
+      "summary": "70 Days off of work, 9 countries in Europe.",
+      "body": "",
       "sample": false
     },
     {
-      "id": "trips1",
-      "title": "Taiwan",
-      "summary": "Dusk falls over Jiufen. Red lanterns light the steep lanes above the sea.",
-      "body": "As the last light fades over the sea, the tea houses glow one by one. A staircase threads between the balconies and disappears under the tiled roofs.",
+      "id": "trips3",
+      "title": "French Alps",
+      "summary": "Ski trip to Val Thorens and Les 3 Valles in the French Alps.",
+      "body": "",
       "tags": "",
       "sample": false
     },
@@ -124,10 +99,18 @@ window.siteContent = {
       "sample": false
     },
     {
-      "id": "trips3",
-      "title": "French Alps",
-      "summary": "It’s summer in Chamonix. Snow still covers Mont Blanc across the valley.",
-      "body": "Wildflowers grow beside a timber chalet. Beyond the pines, a glacier cuts a pale blue path between the peaks above the valley.",
+      "id": "trips1",
+      "title": "Taiwan",
+      "summary": "Dusk falls over Jiufen. Red lanterns light the steep lanes above the sea.",
+      "body": "As the last light fades over the sea, the tea houses glow one by one. A staircase threads between the balconies and disappears under the tiled roofs.",
+      "tags": "",
+      "sample": false
+    },
+    {
+      "id": "trips0",
+      "title": "Oʻahu, Hawaii",
+      "summary": "The trail climbs a ridge on the windward coast. Below, the bay turns turquoise.",
+      "body": "The beach curves around the bay in a narrow strip of sand. From this high up, the lines of breaking waves look almost parallel to the road below.",
       "tags": "",
       "sample": false
     }
