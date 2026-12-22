@@ -8,7 +8,7 @@ nav a{transition:color .16s}
 nav a.highlight,a:hover,[aria-current]{color:#b44717}
 .section-row{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 .back{display:inline-flex;align-items:center;gap:10px}
-.back img{width:78px}
+.back img{width:54px;height:36px;object-fit:contain;flex:none}
 .night .back img{content:url("desk-mini-night.png")}
 @media(prefers-reduced-motion:no-preference){
   .back img{transition:transform .32s cubic-bezier(.2,.8,.3,1)}
@@ -128,28 +128,20 @@ header{padding-block:clamp(12px,2.4vh,24px)}
 .trips p+p{margin-top:10px}
 .trips p{margin:4px 0}
 
-.desk-grid,.mobile-hint{display:none}
+.mobile-hint{display:none}
 @media(max-width:600px){
-  body:has(#desk:not([hidden])) header{padding:10px 3%}
-  body:has(#desk:not([hidden])) header nav a,.desktop-hint{display:none}
+  body:has(#desk:not([hidden])) header{padding:10px 0}
+  .desktop-hint{display:none}
   body:has(#desk:not([hidden])) header .lamp{width:44px;height:44px}
   .mobile-hint{display:inline}
   main:has(#desk:not([hidden])){flex:1;display:grid}
-  #desk:not([hidden]){display:flex;flex-direction:column;justify-content:space-evenly}
+  #desk:not([hidden]){display:flex;flex-direction:column;justify-content:center;gap:18px}
   .scene{width:100vw;margin:0 -3vw}
   #desk p{margin:12px 0 16px}
-  .desk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 3%;overflow:visible}
-  .desk-grid a{display:grid;justify-items:center;align-content:center;gap:6px;border:1px solid #8884;border-radius:14px;padding:0;min-height:clamp(88px,13svh,126px);font-size:14px;font-weight:550;color:inherit}
-  .desk-grid img{width:clamp(56px,8svh,80px)}
-  .desk-grid a:is(:active,:focus-visible,.highlight){border-color:currentColor;color:#b44717}
-  .night .desk-grid a:is(:active,:focus-visible,.highlight){color:#ff995e}
-  .scene.playing~.desk-grid{opacity:0;pointer-events:none}
-  @media(prefers-reduced-motion:no-preference){.desk-grid{transition:opacity .2s}}
 }
 @media(max-width:600px) and (max-height:670px){
   body:has(#desk:not([hidden])) header{padding-block:4px}
   #desk p{margin:4px 0 8px}
-  .desk-grid a{min-height:80px;gap:2px}
   body:has(#desk:not([hidden])) footer{padding:4px 0 8px}
 }
 
@@ -219,5 +211,15 @@ html:has(#viewer[open]){overflow:hidden}
 .events details{margin:16px 0}
 .events summary{font-size:17px}
 #resume iframe{grid-column:1/-1;width:100%;height:80vh;border:none;margin-top:18px}
-footer nav .edit-site{color:#b44717;font-size:13px;font-weight:600}
-.night footer nav .edit-site{color:#ff995e}
+footer nav .edit-site{display:inline-flex;align-items:center;justify-content:center;background:#c34a0b;color:white;padding:7px 18px;border-radius:7px;font-size:14px;font-weight:600;line-height:1.5;transition:background-color .18s}
+footer nav .edit-site:is(:hover,:focus-visible){background:#a53b06;color:white}
+footer nav .edit-site:focus-visible{outline:2px solid #ed843e;outline-offset:3px}
+@media(max-width:420px){
+  body:has(#desk:not([hidden])) header{gap:6px}
+  body:has(#desk:not([hidden])) header nav{gap:clamp(5px,1.8vw,8px);font-size:clamp(10px,3.05vw,12px)}
+  body:has(#desk:not([hidden])) header .lamp{width:28px}
+}
+@media(max-width:350px){
+  body:has(#desk:not([hidden])) header .name{font-size:15px}
+  body:has(#desk:not([hidden])) header nav{gap:4px;letter-spacing:-.02em}
+}

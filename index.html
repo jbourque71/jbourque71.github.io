@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Personal Website</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=desk3">
 <script>
 if ((!location.hash || location.hash === "#desk") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
   document.documentElement.classList.add("intro-pending");
@@ -33,20 +33,14 @@ if ((!location.hash || location.hash === "#desk") && !matchMedia("(prefers-reduc
 <a href="#photography" style="inset:27% 11% 59% 76%" aria-label="Photography"></a>
 </div>
 <p><span class="desktop-hint">Choose an object to explore</span><span class="mobile-hint">Tap an object to explore</span></p>
-<nav class="desk-grid" aria-label="Explore">
-<a href="#life"><img src="life-mini.png" alt="" width="64" height="48">About Me</a>
-<a href="#engineering"><img src="engineering-mini.png" alt="" width="64" height="48">Engineering</a>
-<a href="#travel"><img src="travel-mini.png" alt="" width="64" height="48">Travel</a>
-<a href="#photography"><img src="photography-mini.png" alt="" width="64" height="48">Photography</a>
-</nav>
 </section>
 <section id="life">
-<div class="section-row"><a class="back" href="#desk">← Back to desk<img src="desk-mini.png" width="78" height="52" alt=""></a><small>01 &nbsp; / &nbsp; About Me</small></div>
+<div class="section-row"><a class="back" href="#desk">← Back to desk<img src="desk-mini.png" width="54" height="36" style="max-width:54px" alt=""></a><small>01 &nbsp; / &nbsp; About Me</small></div>
 <h1>Hi, I’m Jeremy.</h1>
 <p>This is where I share what I’m building, the places I’ve been, and the moments I’ve caught on camera.</p>
 </section>
 <section id="engineering">
-<div class="section-row"><a class="back" href="#desk">← Back to desk<img src="desk-mini.png" width="78" height="52" alt=""></a><small>02 &nbsp; / &nbsp; Engineering</small></div>
+<div class="section-row"><a class="back" href="#desk">← Back to desk<img src="desk-mini.png" width="54" height="36" style="max-width:54px" alt=""></a><small>02 &nbsp; / &nbsp; Engineering</small></div>
 <h1>Engineering</h1>
 <div class="eng-tabs" role="tablist" aria-label="Engineering">
   <button role="tab" id="tab-resume" aria-controls="resume" aria-selected="true">Resume</button>
@@ -64,7 +58,7 @@ if ((!location.hash || location.hash === "#desk") && !matchMedia("(prefers-reduc
 
 </section>
 <section id="photography">
-<div class="section-row"><a class="back" href="#desk">← Back to desk<img src="desk-mini.png" width="78" height="52" alt=""></a><small>03 &nbsp; / &nbsp; Photography</small></div>
+<div class="section-row"><a class="back" href="#desk">← Back to desk<img src="desk-mini.png" width="54" height="36" style="max-width:54px" alt=""></a><small>03 &nbsp; / &nbsp; Photography</small></div>
 <h1>Photography</h1>
 <div class="filters" role="group" aria-label="Filter photographs"></div>
 <div class="gallery"></div>
@@ -76,13 +70,13 @@ if ((!location.hash || location.hash === "#desk") && !matchMedia("(prefers-reduc
 </dialog>
 </section>
 <section id="travel">
-<div class="section-row"><a class="back" href="#desk">← Back to desk<img src="desk-mini.png" width="78" height="52" alt=""></a><small>04 &nbsp; / &nbsp; Travel</small></div>
+<div class="section-row"><a class="back" href="#desk">← Back to desk<img src="desk-mini.png" width="54" height="36" style="max-width:54px" alt=""></a><small>04 &nbsp; / &nbsp; Travel</small></div>
 <h1>Travel</h1>
 <div class="trips">
 </div>
 </section>
 <section id="contact">
-<div class="section-row"><a class="back" href="#desk">← Back to desk<img src="desk-mini.png" width="78" height="52" alt=""></a><small>05 &nbsp; / &nbsp; Contact</small></div>
+<div class="section-row"><a class="back" href="#desk">← Back to desk<img src="desk-mini.png" width="54" height="36" style="max-width:54px" alt=""></a><small>05 &nbsp; / &nbsp; Contact</small></div>
 <h1>Get in touch</h1>
 <form class="contact-form" aria-describedby="contact-note">
 <label>Name<input type="text" autocomplete="name" required></label>
@@ -93,7 +87,7 @@ if ((!location.hash || location.hash === "#desk") && !matchMedia("(prefers-reduc
 </form>
 </section>
 <section id="timeline">
-<div class="section-row"><a class="back" href="#desk">← Back to desk<img src="desk-mini.png" width="78" height="52" alt=""></a><small>06 &nbsp; / &nbsp; Calendar</small></div>
+<div class="section-row"><a class="back" href="#desk">← Back to desk<img src="desk-mini.png" width="54" height="36" style="max-width:54px" alt=""></a><small>06 &nbsp; / &nbsp; Calendar</small></div>
 <h1>2027 Calendar</h1>
 <div class="year-grid"></div>
 </section>
@@ -176,7 +170,7 @@ if(parent!==window && location.search==='?editing'){
 </script>
 <script src="publish.js"></script>
 <script src="three.min.js"></script>
-<script src="studio.js"></script>
+<script src="studio.js?v=paper2"></script>
 <script src="motion.js"></script>
 <script src="gallery.js"></script>
 <script src="fields.js"></script>
