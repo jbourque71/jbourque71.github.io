@@ -1,4 +1,4 @@
-function editingFields({data,el,button,apply,send,changed}){
+function editingFields({privateReady=false,data,el,button,apply,send,changed}){
   const $=s=>document.querySelector(s)
   function inline(node,key){
     node.contentEditable='plaintext-only'
@@ -59,6 +59,16 @@ function editingFields({data,el,button,apply,send,changed}){
       const d=field('Date','date','date',true)
       if(date&&!old)d.value=date
       if(event){
+        const privacy=field('Visibility','visibility','text',true,[['public','Public'],['private','Private']])
+        privacy.value=old?.visibility||(old||!privateReady?'public':'private')
+        privacy.options[1].disabled=!privateReady
+        const info=el(form,'small')
+        function explain(){
+          info.textContent=!privateReady?'Public only. Sign in online with access to website-private for private events.':
+            privacy.value==='public'?'Anyone can see this event after publishing.':
+            old&&old.visibility!=='private'?'Removed from the live calendar after publishing. Past public commits remain accessible.':'Only visible in the signed-in editor. Stored in your private GitHub repository.'
+        }
+        explain();privacy.onchange=explain
         d.min='2027-01-01';d.max='2027-12-31'
         const end=field('Through (optional)','endDate','date')
         const startTime=field('Start time (blank for all day)','startTime','time')
@@ -113,6 +123,7 @@ function editingFields({data,el,button,apply,send,changed}){
     form.onsubmit=async e=>{
       e.preventDefault()
       const fields=new FormData(form);fields.delete('media')
+      if(event&&old?.visibility==='private'&&fields.get('visibility')==='public'&&!confirm('Make this private event public on your next publish?'))return
       Object.assign(item,Object.fromEntries(fields))
       const selected=file?.files[0]
       try{

@@ -22,19 +22,27 @@
     session.scroll=scrollY
     location.reload()
   }
+  if(!session.privateReady){
+    const note=el($('#timeline'),'p','Private calendar unavailable. Check the private repository and token access.')
+    $('.year-grid').before(note)
+  }
   const bar=el(document.body,'div','','cms-bar')
   const label=el(bar,'span',session.dirty()?'Draft in this tab':'Online editor')
   button(bar,session.editing?'Preview':'Edit',()=>{session.editing=!session.editing;refresh()})
-  const publish=button(bar,'Publish',async()=>{
+  const publish=button(bar,'Save / Publish',async()=>{
     const {added,removed}=session.changes()
-    if(!confirm('Publish all content edits publicly to jbourque71.github.io? '+added.length+' new media files, '+removed.length+' removed. Removed files remain in Git history.'))return
+    const publicChanges=session.publicDirty()
+    const prompts=[]
+    if(session.privateDirty())prompts.push('Save private calendar changes to website-private?')
+    if(publicChanges)prompts.push('Publish public edits to jbourque71.github.io? '+added.length+' new media files, '+removed.length+' removed. Previous public versions remain in Git history.')
+    if(!confirm(prompts.join('\n')))return
     document.body.inert=true
-    label.textContent='Publishing…'
+    label.textContent='Saving…'
     try{
       await session.publish()
       label.textContent='Pushed to GitHub'
       discard.hidden=publish.hidden=true
-      alert('Published to main. GitHub Pages may take a few minutes to update.')
+      alert(publicChanges?'Published to main. GitHub Pages may take a few minutes to update.':'Private calendar saved. No public files changed.')
     }catch(e){label.textContent='Draft in this tab';alert(e.message)}
     finally{document.body.inert=false}
   },'accent')
@@ -50,5 +58,5 @@
     label.textContent='Draft in this tab'
     discard.hidden=publish.hidden=false
   }
-  if(session.editing)editingFields({data,el,button,changed,apply(){changed();refresh()},send:(_,file)=>session.upload(file)})
+  if(session.editing)editingFields({privateReady:session.privateReady,data,el,button,changed,apply(){changed();refresh()},send:(_,file)=>session.upload(file)})
 })()

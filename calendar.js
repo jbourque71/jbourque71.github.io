@@ -64,7 +64,7 @@ const calendarEditor=(()=>{
       const [name,color]=category(event)
       const card=node(dialog,'div','','day-event')
       card.style.setProperty('--event',color)
-      node(card,'small',name+' · '+timing(event))
+      node(card,'small',(event.visibility==='private'?'Private · ':'')+name+' · '+timing(event))
       node(card,'h3',event.title)
       if(event.location)node(card,'p',event.location)
       if(event.body)node(card,'p',event.body)

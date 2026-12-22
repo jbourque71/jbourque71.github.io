@@ -142,19 +142,19 @@ if(parent!==window && location.search==='?editing'){
 }
 </script>
 <script src="publish.js?v=deskshot3"></script>
-<script src="calendar.js?v=plans27"></script>
+<script src="calendar.js?v=private1"></script>
 <script src="three.min.js"></script>
 <script src="studio.js?v=paper2"></script>
 <script src="motion.js?v=deskshot3"></script>
 <script src="gallery.js"></script>
-<script src="fields.js?v=shutdown27"></script>
+<script src="fields.js?v=private1"></script>
 <script>
 if(window.localEditor){
   document.querySelector('.edit-site').remove()
 }else if(location.search==='?editing' && parent!==window){
   document.querySelector('.edit-site').remove()
   const online=document.createElement('script')
-  online.src='online.js'
+  online.src='online.js?v=private1'
   document.body.append(online)
 }
 </script>

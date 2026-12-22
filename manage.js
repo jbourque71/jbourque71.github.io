@@ -24,6 +24,39 @@
     return response.json()
   }
   const head=()=>api(repo+'/commits/main')
+  const calendarRepo='/repos/jbourque71/website-private'
+  const calendarPath=calendarRepo+'/contents/events.json'
+  let privateBase=[],privateDraft=[],fileSha,privateReady=false
+  async function checkPrivate(){
+    const info=await api(calendarRepo)
+    if(info.private!==true||info.owner?.login?.toLowerCase()!=='jbourque71'||info.fork)
+      throw Error('Use a separate private website-private repository owned by jbourque71.')
+  }
+  async function loadPrivate(){
+    await checkPrivate()
+    const files=await api(calendarRepo+'/contents/')
+    if(!Array.isArray(files))throw Error('Initialize the private repository with a README.')
+    if(files.some(f=>f.name==='events.json')){
+      const file=await api(calendarPath)
+      const entries=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(file.content),c=>c.charCodeAt(0))))
+      if(!Array.isArray(entries)||!file.sha)throw Error('Invalid private calendar.')
+      privateBase=entries.map(event=>({...event,visibility:'private'}))
+      fileSha=file.sha
+    }
+    privateDraft=structuredClone(privateBase)
+    privateReady=true
+  }
+  const privateDirty=()=>JSON.stringify(privateDraft)!==JSON.stringify(privateBase)
+  const publicDirty=()=>JSON.stringify(draft)!==JSON.stringify(original)
+  async function savePrivate(){
+    if(!privateReady)throw Error('Private calendar unavailable. Nothing was made public.')
+    await checkPrivate()
+    const bytes=new TextEncoder().encode(JSON.stringify(privateDraft,null,2))
+    const content=btoa(Array.from(bytes,b=>String.fromCharCode(b)).join(''))
+    const result=await api(calendarPath,'PUT',{message:'Update private calendar',content,sha:fileSha})
+    fileSha=result.content.sha
+    privateBase=structuredClone(privateDraft)
+  }
   function paths(data){
     const files=new Set()
     for(const name of [data.resume,...['photos','trips','personal','professional','journal','education'].flatMap(k=>data[k].flatMap(x=>[x.image,x.thumb,x.darkImage]))]){
@@ -43,11 +76,19 @@
       for(const field of ['image','thumb'])if(media.has(item[field]))item[field]=media.get(item[field]).url
     }
     if(media.has(view.resume))view.resume=media.get(view.resume).url
+    view.events.push(...structuredClone(privateDraft))
     return view
   }
   function update(view){
     const names=new Map([...media].map(([path,file])=>[file.url,path]))
-    draft=JSON.parse(JSON.stringify(view,(k,v)=>['image','thumb','resume'].includes(k)&&names.has(v)?names.get(v):v))
+    const publicEvents=[],hidden=[]
+    for(const event of view.events){
+      if(event.visibility==='private')hidden.push(event)
+      else if(event.visibility==null||event.visibility==='public')publicEvents.push(event)
+      else throw Error('Unknown event visibility.')
+    }
+    privateDraft=structuredClone(hidden)
+    draft=JSON.parse(JSON.stringify({...view,events:publicEvents},(k,v)=>['image','thumb','resume'].includes(k)&&names.has(v)?names.get(v):v))
   }
   function upload(blob){
     const name='uploads/'+crypto.randomUUID()+(blob.type==='application/pdf'?'.pdf':'.jpg')
@@ -59,7 +100,16 @@
     if(busy)throw Error('Already publishing.')
     busy=true
     try{
+      if(!publicDirty()){
+        if(privateDirty())await savePrivate()
+        return
+      }
+      if(draft.events.some(e=>e.visibility&&e.visibility!=='public'))throw Error('Unsafe public calendar.')
       if((await head()).sha!==base.sha)throw Error('Another update reached GitHub. Copy your edits before reloading. Nothing was overwritten.')
+      // Save newly protected entries before removing the old public copies.
+      // Keep deleted private entries until any public transfer succeeds.
+      const removing=privateBase.some(e=>!privateDraft.some(d=>d.id===e.id))
+      if(privateDirty()&&!removing)await savePrivate()
       const {added,removed}=changes()
       const tree=[{path:'content.js',mode:'100644',type:'blob',content:'window.siteContent = '+JSON.stringify(draft,null,2)+';\n'}]
       for(const path of added){
@@ -78,9 +128,10 @@
       await api(repo+'/git/refs/heads/main','PATCH',{sha:commit.sha,force:false})
       base={sha:commit.sha,commit:{tree:snapshot}}
       original=structuredClone(draft)
+      if(privateDirty())await savePrivate()
     }finally{busy=false}
   }
-  const dirty=()=>JSON.stringify(original)!==JSON.stringify(draft)
+  const dirty=()=>publicDirty()||privateDirty()
   function clear(){
     token='';input.value=''
     for(const file of media.values())URL.revokeObjectURL(file.url)
@@ -106,9 +157,10 @@
       original.education??=[]
       paths(original)
       draft=structuredClone(original)
-      window.websiteSession={read,update,changes,dirty,upload,publish,editing:true,
-        discard(){draft=structuredClone(original)},
-        logout(){if(busy)return;draft=original;clear();location.replace('./')}}
+      try{await loadPrivate()}catch{privateReady=false}
+      window.websiteSession={privateReady,privateDirty,publicDirty,read,update,changes,dirty,upload,publish,editing:true,
+        discard(){draft=structuredClone(original);privateDraft=structuredClone(privateBase)},
+        logout(){if(busy)return;draft=original;privateDraft=privateBase;clear();location.replace('./')}}
       document.querySelector('main').hidden=true
       const frame=document.createElement('iframe')
       frame.title='Website editor'
