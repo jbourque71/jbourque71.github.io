@@ -1,6 +1,6 @@
 const calendarGroups=[
-  ['Personal','#3478d4'],['Travel','#138465'],['Engineering','#8554ca'],
-  ['Photography','#c64c7b'],['Other','#bc5414']
+  ['Personal','#3478d4'],['Travel','#138465'],['Holiday','#8554ca'],
+  ['Social','#c64c7b'],['Other','#bc5414']
 ]
 const calendarEditor=(()=>{
   const grid=document.querySelector('.year-grid')

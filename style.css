@@ -8,11 +8,14 @@ nav a{transition:color .16s}
 nav a.highlight,a:hover,[aria-current]{color:#b44717}
 .section-row{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 .back{display:inline-flex;align-items:center;gap:10px}
-.back img{width:54px;height:36px;object-fit:contain;flex:none}
-.night .back img{content:url("desk-mini-night.png")}
+.mini-desk{display:grid;width:54px;height:36px;flex:none;isolation:isolate}
+.mini-desk img{grid-area:1/1;width:54px;height:36px;object-fit:contain}
+.mini-desk img+img,.night .mini-desk img:first-child{opacity:0}
+.night .mini-desk img+img{opacity:1}
 @media(prefers-reduced-motion:no-preference){
-  .back img{transition:transform .32s cubic-bezier(.2,.8,.3,1)}
-  .back:is(:hover,:focus-visible) img{transform:translateY(-3px) rotate(-2deg) scale(1.06)}
+  .mini-desk img{transition:opacity .52s ease-in-out;mix-blend-mode:plus-lighter}
+  .mini-desk{transition:transform .32s cubic-bezier(.2,.8,.3,1)}
+  .back:is(:hover,:focus-visible) .mini-desk{transform:translateY(-3px) rotate(-2deg) scale(1.06)}
 }
 .scene{position:relative;width:min(100%,94svh,900px);margin:4vh auto 0}
 img{display:block;width:100%;height:auto}
