@@ -32,6 +32,7 @@ document.addEventListener('click',e=>{
   const destination=link.hash.slice(1);
   const returning=destination==='desk';
   if(!pose||reduceMotion.matches||!link.matches('nav a, .scene a, .back, .name'))return;
+  if(source===destination&&source==="travel")return;
   e.preventDefault();
   if(source===destination&&!returning)return;
 

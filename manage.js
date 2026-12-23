@@ -59,7 +59,7 @@
   }
   function paths(data){
     const files=new Set()
-    for(const name of [data.resume,...['photos','trips','personal','professional','journal','education'].flatMap(k=>data[k].flatMap(x=>[x.image,x.thumb,x.darkImage]))]){
+    for(const name of [data.resume,...['photos','trips','personal','professional','journal','education'].flatMap(k=>data[k].flatMap(x=>[x.image,x.thumb,x.darkImage,...(x.days||[]).flatMap(day=>[day.flag,day.image,day.thumb,...(day.extras||[]),...(day.extraThumbs||[])])]))]){
       if(!name)continue
       if(!/^uploads\/[a-f0-9-]{36}\.(jpg|pdf)$/.test(name))throw Error('Unexpected media path.')
       files.add(name)
@@ -72,7 +72,8 @@
   }
   function read(){
     const view=structuredClone(draft)
-    for(const key of ['photos','trips','personal','professional','journal','education'])for(const item of view[key]){
+    for(const key of ['photos','trips','personal','professional','journal','education'])for(const item of view[key].flatMap(entry=>[entry,...(entry.days||[])])){
+      for(const field of ['extras','extraThumbs'])if(item[field])item[field]=item[field].map(path=>media.get(path)?.url||path)
       for(const field of ['image','thumb'])if(media.has(item[field]))item[field]=media.get(item[field]).url
     }
     if(media.has(view.resume))view.resume=media.get(view.resume).url
@@ -88,7 +89,7 @@
       else throw Error('Unknown event visibility.')
     }
     privateDraft=structuredClone(hidden)
-    draft=JSON.parse(JSON.stringify({...view,events:publicEvents},(k,v)=>['image','thumb','resume'].includes(k)&&names.has(v)?names.get(v):v))
+    draft=JSON.parse(JSON.stringify({...view,events:publicEvents},(k,v)=>['extras','extraThumbs'].includes(k)?v.map(url=>names.get(url)||url):['image','thumb','resume'].includes(k)&&names.has(v)?names.get(v):v))
   }
   function upload(blob){
     const name='uploads/'+crypto.randomUUID()+(blob.type==='application/pdf'?'.pdf':'.jpg')

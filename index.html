@@ -3,13 +3,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Personal Website</title>
-<link rel="stylesheet" href="style.css?v=mini4">
+<link rel="stylesheet" href="style.css?v=visits1">
 <script>
 if ((!location.hash || location.hash === "#desk") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  try{document.documentElement.classList.toggle('night',localStorage.getItem('jeremy-desk-light')==='true')}catch{}
   document.documentElement.classList.add("intro-pending");
   window.addEventListener("load", () => document.documentElement.classList.remove("intro-pending"));
 }
 </script>
+<div class="desk-load" aria-hidden="true">
+<svg viewBox="0 0 260 170" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+<path pathLength="1" d="M18 72 88 42 242 77 172 110Z M18 72 Q22 85 25 134 L39 137 Q51 82 94 96 L172 115 242 82 V77 M172 110V115 M39 137L79 117 M94 96L129 156 142 151 118 102 M172 115Q191 115 188 159L247 127 242 82 M188 159L171 155"/>
+<path pathLength="1" d="M84 68 121 53 160 62 124 78Z M121 53 116 24 156 33 160 62 M46 70 64 62 83 66 65 75Z M63 60V34L80 21 90 29 79 35 76 25 M159 86 177 77 196 81 178 91Z"/>
+<path pathLength="1" stroke="#e87537" d="M18 72 172 110 242 77"/>
+</svg></div>
 <header>
 <a class="name" href="#desk">Jeremy</a>
 <nav aria-label="Main">
@@ -125,6 +132,8 @@ engineeringTabs.forEach((tab,i)=>{
   });
 });
 function showPage(id = location.hash.slice(1)) {
+  window.showTrip?.(id);
+  if(id.startsWith('travel/')) id='travel';
   const page = document.getElementById(id) || document.getElementById("desk");
   for (const section of document.querySelectorAll('section')) section.hidden = section !== page;
   for (const link of document.querySelectorAll('nav a')) {
@@ -132,22 +141,35 @@ function showPage(id = location.hash.slice(1)) {
     else link.removeAttribute('aria-current');
   }
 }
-window.addEventListener("hashchange", () => {showPage(); window.scrollTo(0,0)});
+let travelTransition;
+window.addEventListener("hashchange", event => {
+  const update=()=>{showPage(); window.scrollTo(0,0)};
+  const withinTravel=[event.oldURL,event.newURL].every(url=>/^#travel(?:\/|$)/.test(new URL(url).hash));
+  travelTransition?.skipTransition();
+  if(!withinTravel || matchMedia('(prefers-reduced-motion: reduce)').matches)return update();
+  if(document.startViewTransition){
+    travelTransition=document.startViewTransition(update);
+  }else{
+    update();
+    document.querySelector('#travel').animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:300,easing:'ease-out'});
+  }
+});
 showPage();
 </script>
-<script src="content.js?v=plans27"></script>
+<script src="world.js?v=visits1"></script>
+<script src="content.js?v=visits1"></script>
 <script>
 if(parent!==window && location.search==='?editing'){
   try{if(parent.websiteSession)window.siteContent=parent.websiteSession.read()}catch{}
 }
 </script>
-<script src="publish.js?v=deskshot3"></script>
+<script src="publish.js?v=visits1"></script>
 <script src="calendar.js?v=private1"></script>
 <script src="three.min.js"></script>
-<script src="studio.js?v=paper2"></script>
-<script src="motion.js?v=deskshot3"></script>
-<script src="gallery.js"></script>
-<script src="fields.js?v=private1"></script>
+<script src="studio.js?v=paper3"></script>
+<script src="motion.js?v=visits1"></script>
+<script src="gallery.js?v=visits1"></script>
+<script src="fields.js?v=visits1"></script>
 <script>
 if(window.localEditor){
   document.querySelector('.edit-site').remove()

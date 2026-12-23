@@ -72,6 +72,7 @@
     viewer.querySelector('.tools span').textContent=(index+1)+' / '+selection.length
     viewer.querySelector('strong').textContent=p.title+(p.image?'':' · Preview')
     viewer.querySelector('.caption div').textContent=p.image?p.caption||'':'Sample settings · FUJIFILM X-S20 · 35mm · ƒ/5.6 · 1/500s · ISO 160'
+    if(p.trip>=0)story.href='#travel/'+encodeURIComponent(siteContent.trips[p.trip].id)
     story.hidden=p.trip<0
     story.textContent='Read the travel story →'
     setZoom(1)
@@ -84,12 +85,7 @@
     if(animation)animation.onfinish=()=>viewer.close()
     else viewer.close()
   }
-  story.onclick=()=>{
-    const trip=document.querySelectorAll('.trips details')[selection[index].trip]
-    trip.open=true
-    viewer.close()
-    window.addEventListener('hashchange',()=>trip.scrollIntoView({block:'center'}),{once:true})
-  }
+  story.onclick=()=>viewer.close()
   close.onclick=dismiss
   viewer.oncancel=e=>{e.preventDefault();dismiss()}
   prev.onclick=()=>display(index-1)

@@ -397,7 +397,7 @@ function buildStudio(root) {
  const pagePreviews=new Map();
  function printPage(parent,w,h,z,drawText,previewPage=false){
    const drawPage=(g,width,height)=>{
-     g.fillStyle=previewPage&&palette===nightScreen?palette.bg:'#fffaf3';
+     g.fillStyle=previewPage?palette.bg:'#fffaf3';
      g.fillRect(0,0,width,height);drawText(g,width,height)
    };
    const ink=paint(drawPage,1040,Math.round(1040*h/w));
@@ -789,7 +789,7 @@ function buildStudio(root) {
  // Read the introduction straight from the About Me section.
  const life=document.getElementById('life');
  function paintJournal(g,w,h){
-   g.fillStyle=palette===nightScreen?palette.bg:'#fffaf0';g.fillRect(0,0,w,h);
+   g.fillStyle=palette.bg;g.fillRect(0,0,w,h);
    g.fillStyle=palette.accent;g.font='32px system-ui';
    g.fillText(life.querySelector('small').textContent,68,277);
    g.fillStyle=palette.text;g.font='bold 77px system-ui';
