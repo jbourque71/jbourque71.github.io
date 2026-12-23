@@ -580,16 +580,6 @@ window.siteContent = {
       "trip": ""
     },
     {
-      "title": "Chamonix, French Alps",
-      "category": "Landscape",
-      "ratio": 1.5,
-      "trip": "trips3",
-      "caption": "",
-      "image": "uploads/fa5fd0c0-3acd-4f19-a75e-3e756db6197f.jpg",
-      "thumb": "uploads/6c6cd6e8-0c0b-4610-b767-9c8badce5588.jpg",
-      "sample": false
-    },
-    {
       "title": "Scotland",
       "category": "Travel",
       "ratio": 1.5,
