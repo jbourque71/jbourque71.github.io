@@ -34,7 +34,7 @@
     const publicChanges=session.publicDirty()
     const prompts=[]
     if(session.privateDirty())prompts.push('Save private calendar changes to website-private?')
-    if(publicChanges)prompts.push('Publish public edits to jbourque71.github.io? '+added.length+' new media files, '+removed.length+' removed. Previous public versions remain in Git history.')
+    if(publicChanges)prompts.push('Publish public edits to jerbrq.github.io? '+added.length+' new media files, '+removed.length+' removed. Previous public versions remain in Git history.')
     if(!confirm(prompts.join('\n')))return
     document.body.inert=true
     label.textContent='Saving…'

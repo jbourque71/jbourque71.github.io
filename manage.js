@@ -1,11 +1,11 @@
 (()=>{
   const form=document.querySelector('form'),status=document.querySelector('[role=status]')
-  if(location.origin!=='https://jbourque71.github.io'||window!==top){
+  if(location.origin!=='https://jerbrq.github.io'||window!==top){
     form.remove()
-    status.textContent='Online editing is available only at https://jbourque71.github.io/ after deployment. For local editing use Edit Website.command.'
+    status.textContent='Online editing is available only at https://jerbrq.github.io/ after deployment. For local editing use Edit Website.command.'
     return
   }
-  const repo='/repos/jbourque71/jbourque71.github.io'
+  const repo='/repos/jerbrq/jerbrq.github.io'
   const button=form.querySelector('button'),input=form.querySelector('input')
   let token='',base,original,draft,busy=false
   const media=new Map()
@@ -24,13 +24,13 @@
     return response.json()
   }
   const head=()=>api(repo+'/commits/main')
-  const calendarRepo='/repos/jbourque71/website-private'
+  const calendarRepo='/repos/jerbrq/website-private'
   const calendarPath=calendarRepo+'/contents/events.json'
   let privateBase=[],privateDraft=[],fileSha,privateReady=false
   async function checkPrivate(){
     const info=await api(calendarRepo)
-    if(info.private!==true||info.owner?.login?.toLowerCase()!=='jbourque71'||info.fork)
-      throw Error('Use a separate private website-private repository owned by jbourque71.')
+    if(info.private!==true||info.owner?.id!==18158370||info.owner?.login?.toLowerCase()!=='jerbrq'||info.fork)
+      throw Error('Use a separate private website-private repository owned by jerbrq.')
   }
   async function loadPrivate(){
     await checkPrivate()
@@ -149,7 +149,7 @@
     try{
       if(!token.startsWith('github_pat_'))throw Error('Use a fine-grained token, not your GitHub password.')
       const user=await api('/user')
-      if(user.login.toLowerCase()!=='jbourque71')throw Error('Only the website owner can edit this site.')
+      if(user.id!==18158370||user.login.toLowerCase()!=='jerbrq')throw Error('Only the website owner can edit this site.')
       base=await head()
       const file=await api(repo+'/contents/content.js?ref='+base.sha)
       const text=new TextDecoder().decode(Uint8Array.from(atob(file.content),c=>c.charCodeAt(0)))
