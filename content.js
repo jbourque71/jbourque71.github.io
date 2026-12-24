@@ -565,7 +565,9 @@ window.siteContent = {
       "title": "Jiufen, Taiwan",
       "category": "Street",
       "ratio": 0.67,
-      "trip": "trips1"
+      "trip": "trips1",
+      "caption": "",
+      "sample": false
     },
     {
       "title": "Oʻahu, Hawaii",
@@ -576,8 +578,12 @@ window.siteContent = {
     {
       "title": "Portrait study",
       "category": "Portrait",
-      "ratio": 0.8,
-      "trip": ""
+      "ratio": 0.6666666666666666,
+      "trip": "",
+      "caption": "",
+      "image": "uploads/c69b4ede-29a5-47a8-b34e-804df9ecad55.jpg",
+      "thumb": "uploads/b92a7f48-c5eb-49aa-972b-e560161c57a1.jpg",
+      "sample": false
     },
     {
       "title": "Scotland",
